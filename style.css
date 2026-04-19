@@ -578,7 +578,7 @@
 }
 .dialogue-text {
   font-family: "Noto Serif KR", serif;
-  font-size: clamp(15px, 2.2vw, 18px);
+  font-size: clamp(18px, 2.2vw, 26px);
   color: #e8e4db;
   line-height: 1.8;
   min-height: 2em;
