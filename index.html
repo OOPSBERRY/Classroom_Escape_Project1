@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>교실 탈출 프로젝트 — 사라진 자물쇠</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 헤더 제거됨 -->
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="badge">기밀 파일</span>
+        <span class="badge sub">교탈프</span>
+        <h1>교실 탈출 프로젝트</h1>
+        <div style="font-family:'Noto Serif KR',serif; font-size:22px; color:var(--muted); margin-bottom:6px; letter-spacing:0.06em; font-weight:600;">— 사라진 자물쇠 —</div>
+        <div class="subtext">봉인된 문을 열어라 — 5개의 단서가 탈출의 열쇠다</div>
+      </div>
+      <button class="secondary" id="resetTop">🔒 처음으로</button>
+    </div>
+
+    <section id="startPanel" class="panel">
+      <div class="card hero">
+        <div>
+          <div class="case-num">사건 개요 CASE FILE #001</div>
+          <h2 style="font-family:'Noto Serif KR',serif; font-size:26px; margin:14px 0 12px; letter-spacing:0.03em;">누군가 교실 문을 잠갔다.<br>5개의 단서를 해독하라.</h2>
+          <p style="font-family:'Noto Serif KR',serif; color:var(--ink); line-height:2; font-size:15px; margin-bottom:16px; border-left:3px solid var(--gold); padding-left:14px; background:var(--paper); padding:12px 14px;">누군가 교실 문을 잠그고 자물쇠를 숨겨 두었다.<br>교실 곳곳의 단서를 풀고 숨겨진 자물쇠를 찾아라.</p>
+          <p style="color:var(--muted); line-height:1.9; font-size:13px;">문제 이미지를 분석하고 정답을 입력하면<br>다음 단서로 이동합니다. 제한 시도를 넘기면<br>처음부터 다시 시작됩니다.</p>
+          <div style="background:var(--paper); border:1px solid rgba(0,0,0,0.12); border-left:3px solid var(--red); border-radius:2px; padding:14px 16px; margin:16px 0; line-height:1.9; color:var(--muted); font-size:13px;">
+            🔍 정답을 맞히면 자동으로 다음 문제로 이동합니다.<br>
+            ✍️ 쉼표 없이 정답을 입력하세요.<br>
+            ❤️ 하트 15개가 모두 사라지면 1번부터 다시 시작합니다.
+          </div>
+          <button class="primary" id="startBtn" style="padding:14px 32px; font-size:15px;">🔓 수사 시작</button>
+        </div>
+        <div class="card dark" style="box-shadow:none; border-radius:2px;">
+          <div>
+            <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.14em; text-transform:uppercase;">오늘의 임무</div>
+            <div style="font-family:'Noto Serif KR',serif; font-size:24px; font-weight:700; margin-top:10px; line-height:1.4; letter-spacing:0.04em;">5개의 봉인을<br>해제하라</div>
+          </div>
+          <div class="grid2" style="margin-top:24px;">
+            <div class="mini">
+              <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">단서 수</div>
+              <div style="font-size:28px; font-weight:700; margin-top:8px; font-family:'Noto Serif KR',serif; color:var(--gold);">5</div>
+            </div>
+            <div class="mini">
+              <div style="color:rgba(247,244,239,0.5); font-size:11px; letter-spacing:0.1em; text-transform:uppercase;">제한 횟수</div>
+              <div style="font-size:28px; font-weight:700; margin-top:8px; font-family:'Noto Serif KR',serif; color:var(--red-dim);">15</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gamePanel" class="panel">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="status">
+          <div>
+            <div style="color:var(--muted); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:4px;">진행 상황</div>
+            <div id="progress" style="font-weight:700; font-size:18px; font-family:'Noto Serif KR',serif;">문제 1 / 5</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+            <div class="pill"><span id="lifeText">정답 도전 횟수 15 / 15</span></div>
+            <div id="hearts" class="hearts"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="problem-head">
+          <div>
+            <div id="problemTitle" style="font-size:26px; font-weight:700; font-family:'Noto Serif KR',serif;">1번 문제</div>
+            <div class="instruction">정답 칸에 쉼표 없이 입력하시오.</div>
+            <div id="problemNote" class="note" style="display:none;"></div>
+          </div>
+          <div class="pill" id="problemNo" style="font-family:'Noto Serif KR',serif; font-size:12px; letter-spacing:0.1em;">문제 번호 1</div>
+        </div>
+
+        <div class="imgbox" id="problemMedia"></div>
+
+        <div class="controls">
+          <input id="answerInput" type="text" placeholder="단서를 해독하여 정답을 입력하세요" autocomplete="off" />
+          <button class="primary" id="submitBtn">🔍 정답 입력</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="success-overlay" id="successOverlay">
+    <div class="success-card">
+      <canvas id="fireworks"></canvas>
+      <div class="success-inner">
+        <div class="icon">🔓</div>
+        <h2>교실 탈출 성공</h2>
+        <p style="font-family:'Noto Serif KR',serif;">숨겨진 자물쇠를 찾았다.<br>그런데... 자물쇠 옆에...<br>이상한 표시가 있다...</p>
+        <div style="margin-top:28px; display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+          <button class="primary" id="restartBtn" style="background:var(--gold); border-color:var(--gold);">다시 수사하기</button>
+          <button class="secondary" id="closeBtn" style="color:#f7f4ef; border-color:rgba(255,255,255,0.3);">창 닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ── 인트로 1: 타이틀 화면 ── -->
+<div class="intro-overlay active" id="intro1Panel">
+  <div class="intro1-content">
+    <div class="intro1-label">CLASSROOM ESCAPE PROJECT</div>
+    <h1 class="intro1-title">교실 탈출 프로젝트</h1>
+    <div class="intro1-sub">— 사라진 자물쇠 —</div>
+    <button class="intro-btn" id="intro1NextBtn">다음 ▶</button>
+  </div>
+</div>
+
+<!-- ── 인트로 2: 어두운 교실 + 대사 ── -->
+<div class="intro-overlay" id="intro2Panel">
+  <div class="classroom-scene">
+    <div class="classroom-ceiling"></div>
+    <div class="classroom-window left-win"></div>
+    <div class="classroom-window right-win"></div>
+    <div class="classroom-board">
+      <div class="chalk-text">
+        <span class="chalk-line1">교실 탈출 프로젝트</span>
+        <span class="chalk-divider">— 사라진 자물쇠 —</span>
+        <span class="chalk-credit">created by. 민프피</span>
+      </div>
+    </div>
+    <div class="classroom-floor">
+      <div class="desk-row">
+        <div class="desk-unit"></div>
+        <div class="desk-unit"></div>
+        <div class="desk-unit"></div>
+        <div class="desk-unit"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dialogue-box">
+    <div class="dialogue-speaker">◆</div>
+    <div class="dialogue-text" id="introDialogueText"></div>
+    <div class="dialogue-cursor" id="dialogueCursor">|</div>
+    <div class="dialogue-footer">
+      <div class="dialogue-dots" id="dialogueDots">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <button class="intro-btn small" id="introNextBtn" style="display:none;">다음 ▶</button>
+    </div>
+  </div>
+</div>
+
+<div class="credit">created by. 민프피</div>
+
+<!-- 분필 질감 SVG 필터 -->
+<svg width="0" height="0" style="position:absolute">
+  <filter id="chalk">
+    <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<script src="script.js"></script>
+</body>
+</html>
